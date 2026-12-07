@@ -838,6 +838,48 @@ describe('sipagPayment', () => {
       assert.deepEqual(refundFields((await show(refund.id)).body), expected);
     });
 
+    it('nsu e rrn em texto voltam idênticos, com zeros à esquerda, também no estorno', async () => {
+      const target = await create();
+
+      await finish(target.id, {
+        ...X990_CARD,
+        authorizationCode: '044098',
+        nsu: '017199',
+        rrn: '017199900171',
+      });
+
+      const shown = (await show(target.id)).body;
+
+      assert.equal(shown.nsu, '017199');
+      assert.equal(shown.rrn, '017199900171');
+      assert.equal(shown.authorizationCode, '044098');
+
+      const refund = await create({ ...REFUND, targetPaymentId: target.id });
+      const expected = {
+        nsu: '017199',
+        rrn: '017199900171',
+        authorizationCode: '044098',
+        pixId: '',
+      };
+
+      assert.deepEqual(refundFields(refund), expected);
+      assert.deepEqual(refundFields((await queue()).body[0]), expected);
+      assert.deepEqual(refundFields((await show(refund.id)).body), expected);
+    });
+
+    it('venda Pix: /result grava pixId e pixEndToEndId e o GET devolve os dois', async () => {
+      const { id } = await create(PIX);
+
+      await finish(id, APPROVED_PIX);
+
+      const shown = await show(id);
+
+      assert.equal(shown.status, 200);
+      assert.equal(shown.body.status, 'approved');
+      assert.equal(shown.body.pixId, APPROVED_PIX.pixId);
+      assert.equal(shown.body.pixEndToEndId, APPROVED_PIX.pixEndToEndId);
+    });
+
     it('alvo antigo (sem rrn, nsu = TID) não bloqueia o estorno: rrn vai vazio', async () => {
       const target = await create();
 
