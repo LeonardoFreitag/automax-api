@@ -19,6 +19,7 @@ import stockProductRouter from '@modules/stockProduct/infra/http/routes/stockPro
 import inventoryRouter from '@modules/inventory/infra/http/routes/inventory.routes';
 import stockWithdrawalRouter from '@modules/stockWithdrawal/infra/http/routes/stockWithdrawal.routes';
 import stonePaymentRouter from '@modules/stonePayment/infra/http/routes/stonePayment.routes';
+import sipagPaymentRouter from '@modules/sipagPayment/infra/http/routes/sipagPayment.routes';
 
 const routes = Router();
 
@@ -63,5 +64,9 @@ routes.use('/stockWithdrawal', stockWithdrawalRouter);
 
 // pagamento com cartão na maquininha Stone SmartPOS (ponte PDV <-> terminal)
 routes.use('/stonePayment', stonePaymentRouter);
+
+// pagamento na SmartPOS Sipag/Sicoob (ponte PDV <-> app na maquineta).
+// Módulo isolado: não compartilha nada com o stonePayment.
+routes.use('/sipagPayment', sipagPaymentRouter);
 
 export default routes;

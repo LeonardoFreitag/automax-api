@@ -413,7 +413,9 @@ export const ModelName = {
   InventoryItems: 'InventoryItems',
   StockWithdrawal: 'StockWithdrawal',
   StockWithdrawalItems: 'StockWithdrawalItems',
-  StonePaymentOrder: 'StonePaymentOrder'
+  StonePaymentOrder: 'StonePaymentOrder',
+  SipagPayment: 'SipagPayment',
+  SipagPaymentEvent: 'SipagPaymentEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -429,7 +431,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "customer" | "user" | "userRules" | "userTokens" | "userRefreshTokens" | "client" | "clientContact" | "clientPaymentForm" | "clientTemp" | "clientContactTemp" | "group" | "product" | "productPrice" | "productTissue" | "sale" | "saleItems" | "salePaymentForm" | "budget" | "budgetItems" | "budgetPaymentForm" | "order" | "orderItemsPhases" | "phases" | "registro" | "stockProduct" | "inventory" | "inventoryItems" | "stockWithdrawal" | "stockWithdrawalItems" | "stonePaymentOrder"
+    modelProps: "customer" | "user" | "userRules" | "userTokens" | "userRefreshTokens" | "client" | "clientContact" | "clientPaymentForm" | "clientTemp" | "clientContactTemp" | "group" | "product" | "productPrice" | "productTissue" | "sale" | "saleItems" | "salePaymentForm" | "budget" | "budgetItems" | "budgetPaymentForm" | "order" | "orderItemsPhases" | "phases" | "registro" | "stockProduct" | "inventory" | "inventoryItems" | "stockWithdrawal" | "stockWithdrawalItems" | "stonePaymentOrder" | "sipagPayment" | "sipagPaymentEvent"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2653,6 +2655,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SipagPayment: {
+      payload: Prisma.$SipagPaymentPayload<ExtArgs>
+      fields: Prisma.SipagPaymentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SipagPaymentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SipagPaymentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentPayload>
+        }
+        findFirst: {
+          args: Prisma.SipagPaymentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SipagPaymentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentPayload>
+        }
+        findMany: {
+          args: Prisma.SipagPaymentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentPayload>[]
+        }
+        create: {
+          args: Prisma.SipagPaymentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentPayload>
+        }
+        createMany: {
+          args: Prisma.SipagPaymentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SipagPaymentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentPayload>[]
+        }
+        delete: {
+          args: Prisma.SipagPaymentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentPayload>
+        }
+        update: {
+          args: Prisma.SipagPaymentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentPayload>
+        }
+        deleteMany: {
+          args: Prisma.SipagPaymentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SipagPaymentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SipagPaymentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentPayload>[]
+        }
+        upsert: {
+          args: Prisma.SipagPaymentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentPayload>
+        }
+        aggregate: {
+          args: Prisma.SipagPaymentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSipagPayment>
+        }
+        groupBy: {
+          args: Prisma.SipagPaymentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SipagPaymentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SipagPaymentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SipagPaymentCountAggregateOutputType> | number
+        }
+      }
+    }
+    SipagPaymentEvent: {
+      payload: Prisma.$SipagPaymentEventPayload<ExtArgs>
+      fields: Prisma.SipagPaymentEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SipagPaymentEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SipagPaymentEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentEventPayload>
+        }
+        findFirst: {
+          args: Prisma.SipagPaymentEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SipagPaymentEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentEventPayload>
+        }
+        findMany: {
+          args: Prisma.SipagPaymentEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentEventPayload>[]
+        }
+        create: {
+          args: Prisma.SipagPaymentEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentEventPayload>
+        }
+        createMany: {
+          args: Prisma.SipagPaymentEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SipagPaymentEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentEventPayload>[]
+        }
+        delete: {
+          args: Prisma.SipagPaymentEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentEventPayload>
+        }
+        update: {
+          args: Prisma.SipagPaymentEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.SipagPaymentEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SipagPaymentEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SipagPaymentEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.SipagPaymentEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SipagPaymentEventPayload>
+        }
+        aggregate: {
+          args: Prisma.SipagPaymentEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSipagPaymentEvent>
+        }
+        groupBy: {
+          args: Prisma.SipagPaymentEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SipagPaymentEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SipagPaymentEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SipagPaymentEventCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -3244,6 +3394,64 @@ export const StonePaymentOrderScalarFieldEnum = {
 export type StonePaymentOrderScalarFieldEnum = (typeof StonePaymentOrderScalarFieldEnum)[keyof typeof StonePaymentOrderScalarFieldEnum]
 
 
+export const SipagPaymentScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  terminalId: 'terminalId',
+  externalRef: 'externalRef',
+  operation: 'operation',
+  targetPaymentId: 'targetPaymentId',
+  amountCents: 'amountCents',
+  transactionType: 'transactionType',
+  installmentType: 'installmentType',
+  installmentCount: 'installmentCount',
+  expiresInMinutes: 'expiresInMinutes',
+  expiresAt: 'expiresAt',
+  status: 'status',
+  cancelRequested: 'cancelRequested',
+  provider: 'provider',
+  terminalModel: 'terminalModel',
+  authorizationCode: 'authorizationCode',
+  nsu: 'nsu',
+  rrn: 'rrn',
+  brand: 'brand',
+  panMasked: 'panMasked',
+  cardholderName: 'cardholderName',
+  entryMode: 'entryMode',
+  pixId: 'pixId',
+  pixEndToEndId: 'pixEndToEndId',
+  merchantId: 'merchantId',
+  responseCode: 'responseCode',
+  displayMessage: 'displayMessage',
+  rawResult: 'rawResult',
+  refundedByOrderId: 'refundedByOrderId',
+  consumed: 'consumed',
+  consumedBySale: 'consumedBySale',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  sentAt: 'sentAt',
+  finishedAt: 'finishedAt'
+} as const
+
+export type SipagPaymentScalarFieldEnum = (typeof SipagPaymentScalarFieldEnum)[keyof typeof SipagPaymentScalarFieldEnum]
+
+
+export const SipagPaymentEventScalarFieldEnum = {
+  id: 'id',
+  paymentId: 'paymentId',
+  customerId: 'customerId',
+  terminalId: 'terminalId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  source: 'source',
+  detail: 'detail',
+  createdAt: 'createdAt'
+} as const
+
+export type SipagPaymentEventScalarFieldEnum = (typeof SipagPaymentEventScalarFieldEnum)[keyof typeof SipagPaymentEventScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -3506,6 +3714,8 @@ export type GlobalOmitConfig = {
   stockWithdrawal?: Prisma.StockWithdrawalOmit
   stockWithdrawalItems?: Prisma.StockWithdrawalItemsOmit
   stonePaymentOrder?: Prisma.StonePaymentOrderOmit
+  sipagPayment?: Prisma.SipagPaymentOmit
+  sipagPaymentEvent?: Prisma.SipagPaymentEventOmit
 }
 
 /* Types for Logging */

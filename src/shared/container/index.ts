@@ -60,6 +60,9 @@ import StockWithdrawalRepository from '@modules/stockWithdrawal/infra/prisma/rep
 import IStonePaymentRepository from '@modules/stonePayment/repositories/IStonePaymentRepository';
 import StonePaymentRepository from '@modules/stonePayment/infra/prisma/repositories/StonePaymentRepository';
 
+import ISipagPaymentRepository from '@modules/sipagPayment/repositories/ISipagPaymentRepository';
+import SipagPaymentRepository from '@modules/sipagPayment/infra/prisma/repositories/SipagPaymentRepository';
+
 container.registerSingleton<IUserRepository>('UserRepository', UserRepository);
 
 container.registerSingleton<IUserTokensRepository>(
@@ -147,4 +150,9 @@ container.registerSingleton<IStockWithdrawalRepository>(
 container.registerSingleton<IStonePaymentRepository>(
   'StonePaymentRepository',
   StonePaymentRepository,
+);
+
+container.registerSingleton<ISipagPaymentRepository>(
+  'SipagPaymentRepository',
+  SipagPaymentRepository,
 );

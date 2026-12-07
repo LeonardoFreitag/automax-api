@@ -167,3 +167,13 @@ export type StockWithdrawalItems = Prisma.StockWithdrawalItemsModel
  * 
  */
 export type StonePaymentOrder = Prisma.StonePaymentOrderModel
+/**
+ * Model SipagPayment
+ * 
+ */
+export type SipagPayment = Prisma.SipagPaymentModel
+/**
+ * Model SipagPaymentEvent
+ * 
+ */
+export type SipagPaymentEvent = Prisma.SipagPaymentEventModel
