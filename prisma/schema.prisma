@@ -691,3 +691,99 @@ model StonePaymentOrder {
   @@index([customerId, mode, status, consumed])
   @@map("stonePaymentOrder")
 }
+
+// Fila de pedidos de pagamento/estorno na SmartPOS Sipag (Sicoob): ponte entre
+// o PDV (Windows) e o app AutoMax instalado na maquineta.
+//
+// Módulo isolado de propósito: espelha o vocabulário do stonePayment, mas não
+// compartilha tabela, código nem validação com ele. A API não fala com a
+// Sipag — a cobrança acontece na maquineta; aqui só ficam pedidos e desfechos.
+//
+// A expiração é feita por job (src/modules/sipagPayment/jobs) e, de reforço,
+// na leitura do pedido.
+model SipagPayment {
+  id         String @id @default(uuid())
+  /// Sempre o customer do token, nunca o do corpo.
+  customerId String
+  /// Identificador livre da maquineta (ex.: CAIXA01), igual ao do app.
+  terminalId String
+  /// V-123-2 / EST-V-123-2 (AutoMax) ou M-123-8f1c2a3b (Mettre). Não é chave.
+  externalRef String
+
+  /// payment | cancellation
+  operation       String  @default("payment")
+  /// Estorno: uuid do pedido aprovado a estornar.
+  targetPaymentId String?
+
+  amountCents      Int
+  transactionType  String // DEBIT | CREDIT | VOUCHER | INSTANT_PAYMENT
+  installmentType  String  @default("NONE") // NONE | MERCHANT | ISSUER
+  installmentCount Int?
+
+  expiresInMinutes Int      @default(7)
+  expiresAt        DateTime
+
+  /// pending | sent_to_terminal | approved | declined | canceled | error | expired
+  status          String  @default("pending")
+  /// PDV pediu cancelamento com o pedido já no terminal.
+  cancelRequested Boolean @default(false)
+  provider        String  @default("SIPAG")
+
+  // Desfecho informado pelo app. Num pedido de estorno, nsu/rrn/pixId/
+  // authorizationCode nascem copiados do pagamento alvo (o app não o consulta).
+  terminalModel     String?
+  authorizationCode String?
+  nsu               String?
+  rrn               String?
+  brand             String?
+  /// Só os 4 últimos dígitos — nunca o PAN completo.
+  panMasked         String?
+  cardholderName    String?
+  entryMode         String?
+  pixId             String?
+  pixEndToEndId     String?
+  merchantId        String?
+  responseCode      String?
+  displayMessage    String?
+  /// Campos que o app mandou no desfecho e que não têm coluna própria.
+  rawResult         Json?
+
+  /// Pagamento: uuid do estorno aprovado que o estornou.
+  refundedByOrderId String?
+
+  // Reservados no contrato (cards de delivery ficam para uma fase posterior).
+  consumed       Boolean @default(false)
+  consumedBySale String?
+  description    String?
+
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  sentAt     DateTime?
+  finishedAt DateTime?
+
+  // Fila do terminal, sempre dentro de um customer.
+  @@index([customerId, terminalId, status, expiresAt])
+  // Varredura do job de expiração.
+  @@index([status, expiresAt])
+  @@index([targetPaymentId])
+  @@map("sipag_payments")
+}
+
+// Auditoria das transições do SipagPayment: quem mudou o quê (PDV/app/job).
+model SipagPaymentEvent {
+  id         String  @id @default(uuid())
+  paymentId  String
+  customerId String
+  terminalId String
+  /// null na criação do pedido.
+  fromStatus String?
+  toStatus   String
+  /// pdv | app | job
+  source     String
+  detail     String?
+
+  createdAt DateTime @default(now())
+
+  @@index([paymentId, createdAt])
+  @@map("sipag_payment_events")
+}

@@ -10,6 +10,7 @@ import swaggerUi from 'swagger-ui-express';
 import AppError from '@shared/errors/AppError';
 // import rateLimiter from '@shared/infra/http/middlewares/rateLimiter';
 import uploadConfig from '@config/upload';
+import startSipagPaymentExpirationJob from '@modules/sipagPayment/jobs/sipagPaymentExpirationJob';
 import swaggerFile from '../../../swagger.json';
 import routes from './routes';
 
@@ -49,3 +50,6 @@ app.use((err: Error, request: Request, response: Response, _: NextFunction) => {
 app.listen(process.env.APP_API_URL, () => {
   console.log(`✈ Server started on port ${process.env.APP_API_URL}!`);
 });
+
+// Expiração dos pedidos da SmartPOS Sipag (pending/sent_to_terminal vencidos).
+startSipagPaymentExpirationJob();

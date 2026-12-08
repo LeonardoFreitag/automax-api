@@ -80,7 +80,9 @@ export const ModelName = {
   InventoryItems: 'InventoryItems',
   StockWithdrawal: 'StockWithdrawal',
   StockWithdrawalItems: 'StockWithdrawalItems',
-  StonePaymentOrder: 'StonePaymentOrder'
+  StonePaymentOrder: 'StonePaymentOrder',
+  SipagPayment: 'SipagPayment',
+  SipagPaymentEvent: 'SipagPaymentEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -649,6 +651,64 @@ export const StonePaymentOrderScalarFieldEnum = {
 } as const
 
 export type StonePaymentOrderScalarFieldEnum = (typeof StonePaymentOrderScalarFieldEnum)[keyof typeof StonePaymentOrderScalarFieldEnum]
+
+
+export const SipagPaymentScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  terminalId: 'terminalId',
+  externalRef: 'externalRef',
+  operation: 'operation',
+  targetPaymentId: 'targetPaymentId',
+  amountCents: 'amountCents',
+  transactionType: 'transactionType',
+  installmentType: 'installmentType',
+  installmentCount: 'installmentCount',
+  expiresInMinutes: 'expiresInMinutes',
+  expiresAt: 'expiresAt',
+  status: 'status',
+  cancelRequested: 'cancelRequested',
+  provider: 'provider',
+  terminalModel: 'terminalModel',
+  authorizationCode: 'authorizationCode',
+  nsu: 'nsu',
+  rrn: 'rrn',
+  brand: 'brand',
+  panMasked: 'panMasked',
+  cardholderName: 'cardholderName',
+  entryMode: 'entryMode',
+  pixId: 'pixId',
+  pixEndToEndId: 'pixEndToEndId',
+  merchantId: 'merchantId',
+  responseCode: 'responseCode',
+  displayMessage: 'displayMessage',
+  rawResult: 'rawResult',
+  refundedByOrderId: 'refundedByOrderId',
+  consumed: 'consumed',
+  consumedBySale: 'consumedBySale',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  sentAt: 'sentAt',
+  finishedAt: 'finishedAt'
+} as const
+
+export type SipagPaymentScalarFieldEnum = (typeof SipagPaymentScalarFieldEnum)[keyof typeof SipagPaymentScalarFieldEnum]
+
+
+export const SipagPaymentEventScalarFieldEnum = {
+  id: 'id',
+  paymentId: 'paymentId',
+  customerId: 'customerId',
+  terminalId: 'terminalId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  source: 'source',
+  detail: 'detail',
+  createdAt: 'createdAt'
+} as const
+
+export type SipagPaymentEventScalarFieldEnum = (typeof SipagPaymentEventScalarFieldEnum)[keyof typeof SipagPaymentEventScalarFieldEnum]
 
 
 export const SortOrder = {
