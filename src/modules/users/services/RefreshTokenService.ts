@@ -1,3 +1,4 @@
+import { randomUUID } from 'crypto';
 import { sign, verify } from 'jsonwebtoken';
 import authConfig from '@config/auth';
 import AppError from '@shared/errors/AppError';
@@ -75,9 +76,12 @@ class RefreshTokenService {
       expiresIn,
     });
 
+    // `jwtid` aleatório pelo mesmo motivo do login: renovar no mesmo segundo
+    // de outro login/renovação do usuário gerava um token idêntico (500).
     const newRefreshToken = sign({ email }, secret_refresh, {
       subject: userId,
       expiresIn: expiresInRefresh,
+      jwtid: randomUUID(),
     });
 
     const newExpiresDate = addDays(new Date(), expiresInRefreshDays);

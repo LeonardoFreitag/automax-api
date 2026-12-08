@@ -16,6 +16,11 @@ const os = require('os');
 const path = require('path');
 
 const root = path.resolve(__dirname, '..');
+
+// Spec compilado a rodar (relativo a `src`, com extensão .js). O default é o
+// do sipagPayment; `pnpm test:sessions` passa o das sessões.
+const SPEC =
+  process.argv[2] || 'modules/sipagPayment/__tests__/sipagPayment.spec.js';
 const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'automax-sipag-test-'));
 
 function run(command, args, { env, quiet } = {}) {
@@ -55,7 +60,7 @@ if (status === 0) {
     [
       '--test',
       '--test-reporter=spec',
-      path.join(outDir, 'modules/sipagPayment/__tests__/sipagPayment.spec.js'),
+      path.join(outDir, SPEC),
     ],
     // O código compilado fica fora do projeto; as dependências continuam aqui.
     { env: { NODE_PATH: path.join(root, 'node_modules') } },
