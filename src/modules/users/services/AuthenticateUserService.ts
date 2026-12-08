@@ -1,3 +1,4 @@
+import { randomUUID } from 'crypto';
 import { sign } from 'jsonwebtoken';
 import authConfig from '@config/auth';
 import AppError from '@shared/errors/AppError';
@@ -72,9 +73,13 @@ class AuthenticateUserServide {
       expiresIn,
     });
 
+    // `jwtid` aleatório: sem ele, dois logins do mesmo usuário no mesmo
+    // segundo geravam JWTs idênticos (mesmo email, sub, iat e exp) e o segundo
+    // estourava o índice único de userRefreshTokens.refreshToken (500).
     const refreshToken = sign({ email }, secret_refresh, {
       subject: user.id,
       expiresIn: expiresInRefresh,
+      jwtid: randomUUID(),
     });
 
     const newExpiresDate = addDays(new Date(), expiresInRefreshDays);

@@ -35,8 +35,10 @@ class UserRefreshTokensRepository implements IUserRefreshTokensRepository {
     return userRefreshToken;
   }
 
+  // deleteMany, e não delete: duas renovações simultâneas com o mesmo refresh
+  // token apagam a mesma linha, e o `delete` lança P2025 (500) na segunda.
   public async deleteById(id: string): Promise<void> {
-    await prisma.userRefreshTokens.delete({
+    await prisma.userRefreshTokens.deleteMany({
       where: {
         id,
       },
